@@ -47,19 +47,57 @@
 </div>
 
 <script>
-// サンプルデータ（頻出度順の解説付き意味）
+// ターゲット1900レベルの単語データ（ヒント文字列をすべて削除済み）
 const masterWords = [
-  { id: 1, word: "get", meanings: ["〜を得る・受け取る (頻出)", "〜になる (頻出)", "〜を理解する (よく使う)", "到着する (よく使う)"] },
-  { id: 2, word: "run", meanings: ["走る (頻出)", "（会社・事業を）経営する (よく使う)", "（機械が）作動する (たまに使う)"] },
-  { id: 3, word: "book", meanings: ["本 (頻出)", "〜を予約する (よく使う)"] },
-  { id: 4, word: "break", meanings: ["壊す (頻出)", "休憩 (よく使う)", "（法律などを）破る (よく使う)"] }
+  { id: 1, word: "get", meanings: ["〜を得る", "〜になる", "〜を理解する", "到着する"] },
+  { id: 2, word: "run", meanings: ["走る", "経営する", "作動する"] },
+  { id: 3, word: "book", meanings: ["本", "〜を予約する"] },
+  { id: 4, word: "break", meanings: ["〜を壊す", "休憩", "（法律などを）破る"] },
+  { id: 5, word: "make", meanings: ["〜を作る", "〜を…にする", "〜させる"] },
+  { id: 6, word: "take", meanings: ["〜を取る", "（時間が）かかる", "（乗り物に）乗る"] },
+  { id: 7, word: "leave", meanings: ["〜を去る", "〜を放置する", "休暇"] },
+  { id: 8, word: "work", meanings: ["働く", "作動する", "作品"] },
+  { id: 9, word: "mean", meanings: ["〜を意味する", "〜を意図する", "意地悪な"] },
+  { id: 10, word: "bear", meanings: ["クマ", "〜に耐える", "（子を）産む"] },
+  { id: 11, word: "bank", meanings: ["銀行", "川岸"] },
+  { id: 12, word: "charge", meanings: ["料金", "〜を請求する", "〜を充電する", "責任", "〜を非難する"] },
+  { id: 13, word: "fine", meanings: ["素晴らしい", "細かい", "罰金"] },
+  { id: 14, word: "kind", meanings: ["親切な", "種類"] },
+  { id: 15, word: "plant", meanings: ["植物", "工場", "〜を植える"] },
+  { id: 16, word: "provide", meanings: ["〜を供給する", "〜を提供する"] },
+  { id: 17, word: "offer", meanings: ["〜を申し出る", "〜を提供する", "申し出"] },
+  { id: 18, word: "allow", meanings: ["〜を許可する", "〜を可能にする"] },
+  { id: 19, word: "require", meanings: ["〜を必要とする", "〜を要求する"] },
+  { id: 20, word: "suggest", meanings: ["〜を提案する", "〜をほのめかす"] },
+  { id: 21, word: "consider", meanings: ["〜を考慮する", "〜とみなす"] },
+  { id: 22, word: "increase", meanings: ["〜を増やす", "増える", "増加"] },
+  { id: 23, word: "reduce", meanings: ["〜を減らす", "〜を縮小する"] },
+  { id: 24, word: "indicate", meanings: ["〜を指し示す", "〜を示す"] },
+  { id: 25, word: "regard", meanings: ["〜とみなす", "敬意"] },
+  { id: 26, word: "affect", meanings: ["〜に影響を与える", "〜のフリをする"] },
+  { id: 27, word: "determine", meanings: ["〜を決定する", "〜を特定する"] },
+  { id: 28, word: "maintain", meanings: ["〜を維持する", "〜と主張する"] },
+  { id: 29, word: "apply", meanings: ["申し込む", "〜を適用する", "（薬などを）塗る"] },
+  { id: 30, word: "identify", meanings: ["〜を特定する", "〜を確認する"] },
+  { id: 31, word: "establish", meanings: ["〜を設立する", "〜を確立する"] },
+  { id: 32, word: "observe", meanings: ["〜を観察する", "（法律などを）遵守する", "〜と述べた"] },
+  { id: 33, word: "assume", meanings: ["〜と仮定する", "（責任などを）引き受ける"] },
+  { id: 34, word: "perceive", meanings: ["〜を感知する", "〜を理解する"] },
+  { id: 35, word: "encourage", meanings: ["〜を励ます", "〜を促進する"] },
+  { id: 36, word: "prevent", meanings: ["〜を妨げる", "〜を予防する"] },
+  { id: 37, word: "reveal", meanings: ["〜を明らかにする", "〜を暴露する"] },
+  { id: 38, word: "emerge", meanings: ["現れる", "（事実が）明らかになる"] },
+  { id: 39, word: "remain", meanings: ["〜のままでいる", "残る"] },
+  { id: 40, word: "contain", meanings: ["〜を含む", "（感情などを）抑える"] }
 ];
 
-// ダミー選択肢（選択肢を数十個規模にするためのプール）
+// ダミー選択肢（選択肢用プール）
 const dummyMeanings = [
   "作る", "話す", "与える", "見る", "行く", "来る", "思う", "知る", "持つ", "使う",
   "買う", "売る", "書く", "読む", "食べる", "飲む", "開ける", "閉める", "呼ぶ", "待つ",
-  "歩く", "飛ぶ", "泳ぐ", "助ける", "愛する", "探す", "教える", "学ぶ", "始める", "終わる"
+  "歩く", "飛ぶ", "泳ぐ", "助ける", "愛する", "探す", "教える", "学ぶ", "始める", "終わる",
+  "破壊する", "建設する", "開発する", "説明する", "調査する", "比較する", "選択する", "改善する",
+  "拒否する", "承認する", "受け入れる", "無視する", "推測する", "計算する", "表現する", "説明する"
 ];
 
 let currentWord = null;
@@ -75,13 +113,13 @@ function setMode(mode) {
   currentMode = mode;
   document.getElementById('btn-all').classList.toggle('active', mode === 'all');
   document.getElementById('btn-review').classList.toggle('active', mode === 'review');
-  nextQuestion();
+  loadQuestion();
 }
 
 function playAudio() {
   if (!currentWord) return;
   const uttr = new SpeechSynthesisUtterance(currentWord.word);
-  uttr.lang = 'en-US'; // アメリカ英語に指定
+  uttr.lang = 'en-US';
   speechSynthesis.speak(uttr);
 }
 
@@ -92,7 +130,7 @@ function loadQuestion() {
   let source = currentMode === 'all' ? masterWords : masterWords.filter(w => reviewList.includes(w.id));
   
   if (source.length === 0) {
-    document.getElementById('quiz-container').innerHTML = "<p>復習する単語がありません！</p>";
+    document.getElementById('quiz-container').innerHTML = "<p style='text-align:center; padding:20px;'>復習する単語がありません！</p>";
     return;
   }
 
@@ -100,14 +138,12 @@ function loadQuestion() {
   document.getElementById('target-word').innerText = currentWord.word;
   playAudio();
 
-  // 選択肢の作成（正解の意味 ＋ ダミー意味を混ぜてシャッフル）
+  // 正解の意味 ＋ ダミー意味をシャッフル
   let pool = [...currentWord.meanings];
-  let shuffledDummies = [...dummyMeanings].sort(() => 0.5 - Math.random());
+  let shuffledDummies = [...dummyMeanings].filter(m => !pool.includes(m)).sort(() => 0.5 - Math.random());
   
-  // 総選択肢数を調整（ここでは20個）
-  while (pool.length < 20) {
-    let dummy = shuffledDummies.pop();
-    if (!pool.includes(dummy)) pool.push(dummy);
+  while (pool.length < 20 && shuffledDummies.length > 0) {
+    pool.push(shuffledDummies.pop());
   }
   pool.sort(() => 0.5 - Math.random());
 
@@ -146,12 +182,10 @@ function checkAnswer() {
   if (isCorrect) {
     resultDiv.className = 'result correct';
     resultDiv.innerText = '正解です！';
-    // 復習リストから削除
     reviewList = reviewList.filter(id => id !== currentWord.id);
   } else {
     resultDiv.className = 'result wrong';
     resultDiv.innerText = `不正解... 正解は: ${currentWord.meanings.join(', ')}`;
-    // 復習リストに追加
     if (!reviewList.includes(currentWord.id)) {
       reviewList.push(currentWord.id);
     }
